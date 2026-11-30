@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sumaq Silpancho – El verdadero gusto de un Silpancho bien hecho</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<!-- ===== NAVEGACIÓN ===== -->
+<header id="header">
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <img src="logo.jpg" alt="Sumaq Silpancho Logo" class="nav-logo"/>
+      <div class="logo-text">
+        <span class="brand-name">Sumaq Silpancho</span>
+        <span class="brand-slogan">El verdadero gusto de un buen Silpancho bien hecho</span>
+      </div>
+    </div>
+    <nav class="main-nav">
+      <a href="#inicio"   class="nav-link active" data-section="inicio">🏠 Inicio</a>
+      <a href="#nosotros" class="nav-link"         data-section="nosotros">⭐ Nosotros</a>
+      <a href="#menu"     class="nav-link"         data-section="menu">🍽️ Menú</a>
+      <a href="#pedidos"  class="nav-link"         data-section="pedidos">🛒 Pedidos</a>
+      <a href="#contacto" class="nav-link"         data-section="contacto">✉️ Contacto</a>
+    </nav>
+    <button class="cart-btn" id="cartToggle">
+      🛒 <span class="cart-label">Carrito</span>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+    <button class="hamburger" id="hamburger">☰</button>
+  </div>
+</header>
+
+<!-- ===== CARRITO LATERAL ===== -->
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h3>🛒 Tu Pedido</h3>
+    <button class="cart-close" id="cartClose">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p class="cart-empty">Tu carrito está vacío</p>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+
+    <!-- MODALIDAD dentro del carrito -->
+    <div class="cart-modalidad">
+      <p class="cmod-label">🍽️ ¿Cómo vas a recibir tu pedido?</p>
+      <div class="cmod-radio-group">
+        <label class="cmod-radio">
+          <input type="radio" name="cartModalidad" value="En Mesa" id="cartModMesa" checked/>
+          <span>🪑 En Mesa</span>
+        </label>
+        <label class="cmod-radio">
+          <input type="radio" name="cartModalidad" value="Recojo en Local" id="cartModRecojo"/>
+          <span>🥡 Recojo en Local</span>
+        </label>
+      </div>
+      <div class="cmod-hora-wrap" id="cartHoraWrap" style="display:none">
+        <label class="cmod-hora-label">⏰ ¿A qué hora recoges?</label>
+        <select id="cartHora" class="cmod-hora-input">
+          <option value="">— Selecciona una hora —</option>
+          <optgroup label="🌞 Mediodía (11:30 – 13:30)">
+            <option value="11:30">11:30 a.m.</option>
+            <option value="11:45">11:45 a.m.</option>
+            <option value="12:00">12:00 p.m.</option>
+            <option value="12:15">12:15 p.m.</option>
+            <option value="12:30">12:30 p.m.</option>
+            <option value="12:45">12:45 p.m.</option>
+            <option value="13:00">01:00 p.m.</option>
+            <option value="13:15">01:15 p.m.</option>
+            <option value="13:30">01:30 p.m.</option>
+          </optgroup>
+          <optgroup label="🌙 Noche (19:00 – 21:30)">
+            <option value="19:00">07:00 p.m.</option>
+            <option value="19:15">07:15 p.m.</option>
+            <option value="19:30">07:30 p.m.</option>
+            <option value="19:45">07:45 p.m.</option>
+            <option value="20:00">08:00 p.m.</option>
+            <option value="20:15">08:15 p.m.</option>
+            <option value="20:30">08:30 p.m.</option>
+            <option value="20:45">08:45 p.m.</option>
+            <option value="21:00">09:00 p.m.</option>
+            <option value="21:15">09:15 p.m.</option>
+            <option value="21:30">09:30 p.m.</option>
+          </optgroup>
+        </select>
+        <small>🌞 Mediodía: 11:30–13:30 &nbsp;|&nbsp; 🌙 Noche: 19:00–21:30</small>
+      </div>
+    </div>
+
+    <div class="cart-total">Total: <strong id="cartTotal">Bs. 0</strong></div>
+    <button class="btn-whatsapp" id="sendOrder">📲 Enviar Pedido por WhatsApp</button>
+    <button class="btn-clear" id="clearCart">🗑️ Vaciar carrito</button>
+  </div>
+</aside>
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<!-- ===== SECCIÓN: INICIO ===== -->
+<section id="inicio" class="section section-inicio active-section">
+
+  <!-- HERO PRINCIPAL -->
+  <div class="hero">
+
+    <!-- Destellos decorativos de fondo -->
+    <div class="hero-deco hero-deco-1"></div>
+    <div class="hero-deco hero-deco-2"></div>
+    <div class="hero-deco hero-deco-3"></div>
+
+    <!-- Banda tricolor superior -->
+    <div class="hero-tricolor-top">
+      <span class="htc-r"></span><span class="htc-y"></span><span class="htc-g"></span>
+    </div>
+
+    <!-- FILA SUPERIOR: logo izquierda + nombre centro + badge derecha -->
+    <div class="hero-top-row">
+      <div class="hero-logo-wrap">
+        <div class="hero-logo-ring">
+          <img src="logo.jpg" alt="Sumaq Silpancho"/>
+        </div>
+        <div class="hero-logo-glow"></div>
+      </div>
+
+      <div class="hero-brand-name">
+        <span class="hbn-sumaq">SUMAQ</span>
+        <span class="hbn-silpancho">SILPANCHO</span>
+        <div class="hbn-flag-line">
+          <span class="hfl-r"></span><span class="hfl-y"></span><span class="hfl-g"></span>
+        </div>
+      </div>
+
+      <div class="hero-badge-col">
+        <div class="hero-badge-bol">🇧🇴 Oruro<br>Bolivia</div>
+        <div class="hero-badge-free">🍲 Sopa<br>¡GRATIS!</div>
+      </div>
+    </div>
+
+    <!-- PLATO ESTRELLA -->
+    <div class="hero-star-dish">
+      <div class="star-label">
+        <span class="star-sparkle">✦</span>
+        Nuestro Plato Estrella
+        <span class="star-sparkle">✦</span>
+      </div>
+      <div class="star-img-wrap">
+        <div class="star-img-glow"></div>
+        <img src="silpancho tradicional.jpg" alt="Silpancho Tradicional – Plato Estrella"/>
+        <div class="star-img-shine"></div>
+      </div>
+    </div>
+
+    <!-- ESLOGAN -->
+    <div class="hero-eslogan">
+      <span class="eslogan-deco">❝</span>
+      El verdadero gusto de un buen Silpancho bien hecho
+      <span class="eslogan-deco">❞</span>
+    </div>
+
+    <!-- DESCRIPCIÓN -->
+    <div class="hero-propuesta">
+      <p>
+        En <strong>Sumaq Silpancho</strong> llevamos a tu mesa la receta auténtica de Oruro: carne dorada al punto justo,
+        arroz esponjoso, papa crujiente, huevo frito y ensalada fresca. Cada plato sale de nuestra cocina con el
+        cariño de un emprendimiento familiar boliviano que apuesta por la calidad real, sin atajos.
+        Y de regalo, nuestra <strong>sopa blanca de la casa</strong> para calentar el alma.
+      </p>
+      <div class="hero-tags">
+        <span>✅ Sopa blanca gratis</span>
+        <span>✅ Ingredientes frescos</span>
+        <span>✅ Receta orureña auténtica</span>
+        <span>🇧🇴 Oruro, Bolivia</span>
+      </div>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="goTo('menu')">🍽️ Ver Menú Completo</button>
+        <button class="btn-secondary" onclick="goTo('pedidos')">🛒 Hacer mi Pedido</button>
+      </div>
+    </div>
+
+    <!-- MODALIDAD DE ATENCIÓN -->
+    <div class="hero-modalidad">
+      <h3 class="mod-title">🍽️ Modalidad de Atención</h3>
+      <div class="mod-cards">
+        <div class="mod-card">
+          <span class="mod-icon">🪑</span>
+          <strong>En Mesa</strong>
+          <p>Disfruta tu Silpancho recién hecho aquí mismo en el local</p>
+        </div>
+        <div class="mod-card">
+          <span class="mod-icon">🥡</span>
+          <strong>Recojo en Local</strong>
+          <p>Haz tu pedido por mensaje y pásalo a recoger listo para llevar</p>
+        </div>
+      </div>
+      <div class="mod-horario">
+        <span>🌞 Mediodía: <strong>11:30 – 13:30</strong></span>
+        <span class="mod-sep">|</span>
+        <span>🌙 Noche: <strong>19:00 – 21:30</strong></span>
+      </div>
+    </div>
+
+    <!-- Banda tricolor inferior -->
+    <div class="hero-tricolor-bottom">
+      <span class="htc-r"></span><span class="htc-y"></span><span class="htc-g"></span>
+    </div>
+
+    <div class="hero-wave"></div>
+  </div>
+
+  <!-- CTA final -->
+  <div class="container">
+    <div class="cta-banner">
+      <span>🍲 Calidad, tradición y mucho sabor</span>
+      <button class="btn-primary" onclick="goTo('pedidos')">🛒 ¡Haz tu pedido ahora!</button>
+      <span>Sumaq Silpancho ♥</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECCIÓN: NOSOTROS ===== -->
+<section id="nosotros" class="section">
+  <div class="container">
+    <h2 class="section-title">⭐ Nosotros</h2>
+    <div class="about-grid">
+      <div class="about-img">
+        <img src="logo.jpg" alt="Sumaq Silpancho" class="about-logo"/>
+        <div class="about-badge">🇧🇴 Oruro, Bolivia</div>
+      </div>
+      <div class="about-text">
+        <h3>¿Quiénes somos?</h3>
+        <p>
+          Sumaq Silpancho nació de la pasión por preservar el sabor auténtico del silpancho orureño.
+          Nuestro nombre viene del quechua <em>"sumaq"</em> que significa <strong>"rico"</strong>,
+          y eso es exactamente lo que prometemos en cada plato.
+        </p>
+        <p>
+          Ubicados en el corazón de <strong>Oruro, Bolivia</strong>, preparamos cada pedido con carne fresca,
+          ingredientes seleccionados y la receta tradicional que ha conquistado generaciones. Somos un
+          emprendimiento familiar con mucho amor y sabor boliviano.
+        </p>
+
+        <!-- Fundadoras -->
+        <div class="founders-box">
+          <h4>👩‍🍳 Nuestras Fundadoras</h4>
+          <div class="founders-list">
+            <div class="founder-item">
+              <span class="founder-icon">👩‍🍳</span>
+              <div>
+                <strong>Leydi Madai Mamani Canqui</strong>
+                <span>Co-fundadora &amp; Chef</span>
+              </div>
+            </div>
+            <div class="founder-item">
+              <span class="founder-icon">👩‍🍳</span>
+              <div>
+                <strong>Kelly Yamile Zenteno Choquecallata</strong>
+                <span>Co-fundadora &amp; Chef</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-values">
+          <div class="value-item">
+            <span class="value-icon">🥩</span>
+            <div>
+              <strong>Calidad</strong>
+              <p>Ingredientes frescos y seleccionados cada día</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <span class="value-icon">👩‍🍳</span>
+            <div>
+              <strong>Tradición</strong>
+              <p>Receta auténtica orureña con toque casero</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <span class="value-icon">❤️</span>
+            <div>
+              <strong>Pasión</strong>
+              <p>Cada plato preparado con amor y dedicación</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <span class="value-icon">🚀</span>
+            <div>
+              <strong>Rapidez</strong>
+              <p>Tu pedido listo con la mejor atención</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flag-strip">
+      <div class="flag-red"></div>
+      <div class="flag-yellow"></div>
+      <div class="flag-green"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECCIÓN: MENÚ ===== -->
+<section id="menu" class="section">
+  <div class="container">
+    <h2 class="section-title">🍽️ Nuestro Menú</h2>
+    <p class="section-sub">Todos los platos incluyen <strong>Sopa Blanca sin costo extra</strong> 🍲</p>
+
+    <h3 class="cat-title">🥩 Silpanchos</h3>
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <div class="menu-img-wrap">
+          <img src="silpancho de pollo.jpg" alt="Silpancho de Pollo"/>
+          <span class="menu-badge badge-red">Pollo</span>
+        </div>
+        <div class="menu-body">
+          <h4>Silpancho de Pollo</h4>
+          <p>Filete de pollo crujiente con los acompañamientos clásicos</p>
+          <div class="menu-footer">
+            <span class="menu-price">Bs. 15</span>
+            <div class="qty-wrap">
+              <button class="qty-btn" onclick="changeQty('pollo',-1)">−</button>
+              <span class="qty-val" id="qty-pollo">1</span>
+              <button class="qty-btn" onclick="changeQty('pollo',1)">+</button>
+            </div>
+            <button class="btn-cart" onclick="addToCartQty('Silpancho de Pollo',15,'pollo')">🛒 Agregar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-img-wrap">
+          <img src="silpancho tradicional.jpg" alt="Silpancho Tradicional"/>
+          <span class="menu-badge badge-green">Tradicional</span>
+        </div>
+        <div class="menu-body">
+          <h4>Silpancho Tradicional</h4>
+          <p>Carne de res dorada con arroz, papa, huevo y ensalada</p>
+          <div class="menu-footer">
+            <span class="menu-price">Bs. 16</span>
+            <div class="qty-wrap">
+              <button class="qty-btn" onclick="changeQty('trad',-1)">−</button>
+              <span class="qty-val" id="qty-trad">1</span>
+              <button class="qty-btn" onclick="changeQty('trad',1)">+</button>
+            </div>
+            <button class="btn-cart" onclick="addToCartQty('Silpancho Tradicional',16,'trad')">🛒 Agregar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-img-wrap">
+          <img src="silpancho especial.jpg" alt="Silpancho Especial"/>
+          <span class="menu-badge badge-yellow">Especial</span>
+        </div>
+        <div class="menu-body">
+          <h4>Silpancho Especial</h4>
+          <p>Jugosa carne de cerdo bien dorada con todo el toque de la casa</p>
+          <div class="menu-footer">
+            <span class="menu-price">Bs. 20</span>
+            <div class="qty-wrap">
+              <button class="qty-btn" onclick="changeQty('esp',-1)">−</button>
+              <span class="qty-val" id="qty-esp">1</span>
+              <button class="qty-btn" onclick="changeQty('esp',1)">+</button>
+            </div>
+            <button class="btn-cart" onclick="addToCartQty('Silpancho Especial',20,'esp')">🛒 Agregar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-img-wrap">
+          <img src="silpancho mixto.jpg" alt="Silpancho Mixto"/>
+          <span class="menu-badge badge-green">Mixto</span>
+        </div>
+        <div class="menu-body">
+          <h4>Silpancho Mixto</h4>
+          <p>Doble carne de un plato para disfrutar más variedad</p>
+          <div class="menu-footer">
+            <span class="menu-price">Bs. 25</span>
+            <div class="qty-wrap">
+              <button class="qty-btn" onclick="changeQty('mix',-1)">−</button>
+              <span class="qty-val" id="qty-mix">1</span>
+              <button class="qty-btn" onclick="changeQty('mix',1)">+</button>
+            </div>
+            <button class="btn-cart" onclick="addToCartQty('Silpancho Mixto',25,'mix')">🛒 Agregar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-img-wrap">
+          <img src="silpancho familiar.jpg" alt="Silpancho Familiar"/>
+          <span class="menu-badge badge-red">Familiar</span>
+        </div>
+        <div class="menu-body">
+          <h4>Silpancho Familiar</h4>
+          <p>Fuente generosa con todo lo clásico para compartir</p>
+          <div class="menu-footer">
+            <span class="menu-price">Bs. 48</span>
+            <div class="qty-wrap">
+              <button class="qty-btn" onclick="changeQty('fam',-1)">−</button>
+              <span class="qty-val" id="qty-fam">1</span>
+              <button class="qty-btn" onclick="changeQty('fam',1)">+</button>
+            </div>
+            <button class="btn-cart" onclick="addToCartQty('Silpancho Familiar',48,'fam')">🛒 Agregar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card menu-card-special">
+        <div class="menu-img-wrap">
+          <img src="sopa blanca.jpg" alt="Sopa Blanca"/>
+          <span class="menu-badge badge-brown">Incluida</span>
+        </div>
+        <div class="menu-body">
+          <h4>Sopa Blanca</h4>
+          <p>El toque calentito de la casa sin costo extra 🍲</p>
+          <div class="menu-footer">
+            <span class="menu-price free-price">¡GRATIS!</span>
+            <span class="free-note">Incluida con tu plato</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BEBIDAS -->
+    <h3 class="cat-title">🥤 Bebidas</h3>
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <div class="menu-img-wrap">
+          <img src="refresco de lima.jpg" alt="Refresco de Lima"/>
+          <span class="menu-badge badge-yellow">Lima</span>
+        </div>
+        <div class="menu-body">
+          <h4>Refresco de Lima</h4>
+          <p>Fresco y natural, ideal para acompañar tu plato</p>
+          <div class="menu-footer">
+            <span class="menu-price">Bs. 2 / Jarra Bs. 7</span>
+            <div class="qty-wrap">
+              <button class="qty-btn" onclick="changeQty('lima',-1)">−</button>
+              <span class="qty-val" id="qty-lima">1</span>
+              <button class="qty-btn" onclick="changeQty('lima',1)">+</button>
+            </div>
+            <button class="btn-cart" onclick="addToCartQty('Refresco de Lima',2,'lima')">🛒 Vaso</button>
+            <button class="btn-cart btn-cart-alt" onclick="addToCartQty('Refresco de Lima (Jarra)',7,'lima')">🛒 Jarra</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-img-wrap">
+          <img src="refresco de mocochinchi.jpg" alt="Refresco de Mocochinchi"/>
+          <span class="menu-badge badge-brown">Mocochinchi</span>
+        </div>
+        <div class="menu-body">
+          <h4>Refresco de Mocochinchi</h4>
+          <p>El sabor tradicional boliviano que reconforta</p>
+          <div class="menu-footer">
+            <span class="menu-price">Bs. 2 / Jarra Bs. 7</span>
+            <div class="qty-wrap">
+              <button class="qty-btn" onclick="changeQty('moco',-1)">−</button>
+              <span class="qty-val" id="qty-moco">1</span>
+              <button class="qty-btn" onclick="changeQty('moco',1)">+</button>
+            </div>
+            <button class="btn-cart" onclick="addToCartQty('Refresco de Mocochinchi',2,'moco')">🛒 Vaso</button>
+            <button class="btn-cart btn-cart-alt" onclick="addToCartQty('Refresco de Mocochinchi (Jarra)',7,'moco')">🛒 Jarra</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-img-wrap">
+          <img src="refreso coca cola.jpg" alt="Coca Cola"/>
+          <span class="menu-badge badge-red">Coca Cola</span>
+        </div>
+        <div class="menu-body">
+          <h4>Refresco Coca Cola</h4>
+          <p>El clásico refresco de cola bien frío</p>
+          <div class="menu-footer">
+            <span class="menu-price">Bs. 22</span>
+            <div class="qty-wrap">
+              <button class="qty-btn" onclick="changeQty('coca',-1)">−</button>
+              <span class="qty-val" id="qty-coca">1</span>
+              <button class="qty-btn" onclick="changeQty('coca',1)">+</button>
+            </div>
+            <button class="btn-cart" onclick="addToCartQty('Coca Cola',22,'coca')">🛒 Agregar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-img-wrap">
+          <img src="refresco pepsi.jpg" alt="Pepsi"/>
+          <span class="menu-badge badge-blue">Pepsi</span>
+        </div>
+        <div class="menu-body">
+          <h4>Refresco Pepsi</h4>
+          <p>Refrescante cola azul para tu momento favorito</p>
+          <div class="menu-footer">
+            <span class="menu-price">Bs. 18</span>
+            <div class="qty-wrap">
+              <button class="qty-btn" onclick="changeQty('pepsi',-1)">−</button>
+              <span class="qty-val" id="qty-pepsi">1</span>
+              <button class="qty-btn" onclick="changeQty('pepsi',1)">+</button>
+            </div>
+            <button class="btn-cart" onclick="addToCartQty('Pepsi',18,'pepsi')">🛒 Agregar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-img-wrap">
+          <img src="jugo del valle.jpg" alt="Jugo del Valle"/>
+          <span class="menu-badge badge-yellow">Jugo</span>
+        </div>
+        <div class="menu-body">
+          <h4>Jugo del Valle</h4>
+          <p>Natural y delicioso, el jugo de fruta que te encanta</p>
+          <div class="menu-footer">
+            <span class="menu-price">Bs. 25</span>
+            <div class="qty-wrap">
+              <button class="qty-btn" onclick="changeQty('jugo',-1)">−</button>
+              <span class="qty-val" id="qty-jugo">1</span>
+              <button class="qty-btn" onclick="changeQty('jugo',1)">+</button>
+            </div>
+            <button class="btn-cart" onclick="addToCartQty('Jugo del Valle',25,'jugo')">🛒 Agregar</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECCIÓN: PEDIDOS ===== -->
+<section id="pedidos" class="section">
+  <div class="container">
+    <h2 class="section-title">🛒 Hacer Pedido</h2>
+    <p class="section-sub">Elige tus platos, agrega cantidades y envíanos tu pedido por WhatsApp</p>
+
+    <div class="pedidos-grid">
+      <div class="quick-order">
+        <h3>📋 Pedido Rápido</h3>
+        <div class="quick-items">
+          <div class="quick-item" onclick="addToCart('Silpancho de Pollo',15)">
+            <img src="silpancho de pollo.jpg" alt="Pollo"/>
+            <span>Pollo – Bs. 15</span><button>+</button>
+          </div>
+          <div class="quick-item" onclick="addToCart('Silpancho Tradicional',16)">
+            <img src="silpancho tradicional.jpg" alt="Tradicional"/>
+            <span>Tradicional – Bs. 16</span><button>+</button>
+          </div>
+          <div class="quick-item" onclick="addToCart('Silpancho Especial',20)">
+            <img src="silpancho especial.jpg" alt="Especial"/>
+            <span>Especial – Bs. 20</span><button>+</button>
+          </div>
+          <div class="quick-item" onclick="addToCart('Silpancho Mixto',25)">
+            <img src="silpancho mixto.jpg" alt="Mixto"/>
+            <span>Mixto – Bs. 25</span><button>+</button>
+          </div>
+          <div class="quick-item" onclick="addToCart('Silpancho Familiar',48)">
+            <img src="silpancho familiar.jpg" alt="Familiar"/>
+            <span>Familiar – Bs. 48</span><button>+</button>
+          </div>
+          <div class="quick-item" onclick="addToCart('Refresco de Lima',2)">
+            <img src="refresco de lima.jpg" alt="Lima"/>
+            <span>Lima – Bs. 2</span><button>+</button>
+          </div>
+          <div class="quick-item" onclick="addToCart('Refresco Mocochinchi',2)">
+            <img src="refresco de mocochinchi.jpg" alt="Mocochinchi"/>
+            <span>Mocochinchi – Bs. 2</span><button>+</button>
+          </div>
+          <div class="quick-item" onclick="addToCart('Coca Cola',22)">
+            <img src="refreso coca cola.jpg" alt="Coca"/>
+            <span>Coca Cola – Bs. 22</span><button>+</button>
+          </div>
+          <div class="quick-item" onclick="addToCart('Pepsi',18)">
+            <img src="refresco pepsi.jpg" alt="Pepsi"/>
+            <span>Pepsi – Bs. 18</span><button>+</button>
+          </div>
+          <div class="quick-item" onclick="addToCart('Jugo del Valle',25)">
+            <img src="jugo del valle.jpg" alt="Jugo"/>
+            <span>Jugo del Valle – Bs. 25</span><button>+</button>
+          </div>
+        </div>
+        <button class="btn-primary full-btn" id="openCartBtn">🛒 Ver mi carrito</button>
+      </div>
+
+      <div class="qr-panel">
+        <h3>📲 Pide por WhatsApp</h3>
+        <p>Escanea el código QR o toca el botón para enviarnos tu pedido directamente</p>
+        <div class="qr-box">
+          <div id="qrcode"></div>
+        </div>
+        <p class="qr-number">📞 +591 73669401</p>
+        <a class="btn-whatsapp-big" href="https://wa.me/59173669401" target="_blank">
+          💬 Abrir WhatsApp
+        </a>
+        <div class="qr-info">
+          <p>🕐 Horario de atención</p>
+          <p><strong>🌞 Mediodía: 11:30 – 13:30</strong></p>
+          <p><strong>🌙 Noche: 19:00 – 21:30</strong></p>
+          <p>📍 Pasaje Topater entre Jaén y Santa Bárbara, Oruro</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECCIÓN: CONTACTO ===== -->
+<section id="contacto" class="section">
+  <div class="container">
+    <h2 class="section-title">✉️ Contacto</h2>
+    <div class="contact-grid">
+
+      <!-- Info de contacto -->
+      <div class="contact-info">
+        <h3>¡Estamos para atenderte!</h3>
+
+        <div class="contact-item">
+          <span class="ci-icon">📱</span>
+          <div>
+            <strong>WhatsApp / Llamadas</strong>
+            <p>+591 73669401</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span class="ci-icon">📍</span>
+          <div>
+            <strong>Ubicación</strong>
+            <p>Pasaje Topater entre Jaén y Santa Bárbara</p>
+            <p>Oruro, Bolivia 🇧🇴</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span class="ci-icon">🕐</span>
+          <div>
+            <strong>Horario de Atención</strong>
+            <p>🌞 Mediodía: 11:30 – 13:30</p>
+            <p>🌙 Noche: 19:00 – 21:30</p>
+            <p style="font-size:.8rem;color:var(--cafe-suave);margin-top:.3rem">Lunes a Domingo</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span class="ci-icon">💵</span>
+          <div>
+            <strong>Modo de Pago</strong>
+            <p>💵 Efectivo únicamente</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span class="ci-icon">🍲</span>
+          <div>
+            <strong>Sopa Blanca</strong>
+            <p>¡Incluida sin costo extra en todos los platos!</p>
+          </div>
+        </div>
+
+        <a class="btn-whatsapp-big" href="https://wa.me/59173669401?text=Hola!%20Me%20gustaría%20hacer%20un%20pedido%20en%20Sumaq%20Silpancho" target="_blank">
+          💬 Escríbenos ahora
+        </a>
+      </div>
+
+      <!-- Formulario de mensaje / recomendación -->
+      <div class="contact-form-wrap">
+        <h3>💬 Deja tu mensaje o recomendación</h3>
+        <p class="form-intro">¿Tienes una sugerencia para ayudarnos a mejorar, o quieres felicitarnos por algo? Tu opinión es muy importante para nosotros. ¡Nos encanta leer lo que piensas!</p>
+        <form class="contact-form" onsubmit="sendContact(event)">
+
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" id="cName" placeholder="Tu nombre" required/>
+          </div>
+
+          <div class="form-group">
+            <label>Teléfono (opcional)</label>
+            <input type="tel" id="cPhone" placeholder="+591 XXXXXXXX"/>
+          </div>
+
+          <div class="form-group">
+            <label>Tu mensaje o recomendación</label>
+            <textarea id="cMsg" rows="5" placeholder="Ej: Me encantó el silpancho tradicional, el huevo estaba perfecto... / Podrían mejorar el tiempo de espera... ¡Gracias por el sabor!" required></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary full-btn">📲 Enviar por WhatsApp</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="logo.jpg" alt="Sumaq Silpancho" class="footer-logo"/>
+      <div>
+        <strong>Sumaq Silpancho</strong>
+        <p>"El verdadero gusto de un buen Silpancho bien hecho"</p>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a onclick="goTo('inicio')">Inicio</a>
+      <a onclick="goTo('nosotros')">Nosotros</a>
+      <a onclick="goTo('menu')">Menú</a>
+      <a onclick="goTo('pedidos')">Pedidos</a>
+      <a onclick="goTo('contacto')">Contacto</a>
+    </div>
+    <div class="footer-contact">
+      <p>📱 +591 73669401</p>
+      <p>📍 Pasaje Topater entre Jaén y Santa Bárbara</p>
+      <p>🌞 11:30–13:30 &nbsp;|&nbsp; 🌙 19:00–21:30</p>
+      <p>Oruro, Bolivia 🇧🇴</p>
+      <p>💵 Pago en efectivo</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Sumaq Silpancho – Todos los derechos reservados | Oruro, Bolivia 🇧🇴</p>
+    <div class="flag-mini">
+      <span class="fm-red"></span>
+      <span class="fm-yellow"></span>
+      <span class="fm-green"></span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
+</body>
+</html>
